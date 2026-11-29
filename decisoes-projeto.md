@@ -6,7 +6,7 @@ Complementa `briefing-site-institucional.md`. Em caso de conflito, vale este arq
 
 - Astro + Vue: seções em componentes `.astro`; Vue só nas partes interativas (galeria, menu mobile).
 - Hospedagem no Firebase Hosting, com repositório privado `EduardoPisoni/blocomax-institucional` no GitHub (conta pessoal, host SSH `github-personal`). A raiz do repositório é a pasta do projeto, com o site em `blocomax-site/`.
-- Por enquanto é só um ambiente de testes: cada push na `main` publica o site, e o cabeçalho `X-Robots-Tag: noindex` em `firebase.json` o mantém fora dos buscadores. Remover esse cabeçalho na publicação oficial.
+- Site oficial em `https://blocomax-institucional.web.app` (domínio definitivo, sem domínio próprio): cada push na `main` publica o site, já liberado para os buscadores. `robots.txt` e `sitemap.xml` ficam em `blocomax-site/public/`; página nova precisa entrar no sitemap.
 - Projeto Firebase: `blocomax-institucional`.
 
 ## Escopo do MVP
@@ -47,5 +47,5 @@ Complementa `briefing-site-institucional.md`. Em caso de conflito, vale este arq
 - Dados reais: número de obras e dados dos 3 projetos.
 - Confirmar se os números de André e Nedir são WhatsApp ou telefone.
 - Confirmar se o CNPJ pode aparecer no rodapé.
-- Registrar o domínio (ex.: `blocomax.com.br`).
+- ~~Registrar o domínio~~: decidido manter `blocomax-institucional.web.app`.
 - Política de privacidade e aviso de cookies antes de ativar o Google Analytics (LGPD).

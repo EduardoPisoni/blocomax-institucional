@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /estilos/
+
+Sitemap: https://blocomax-institucional.web.app/sitemap.xml
