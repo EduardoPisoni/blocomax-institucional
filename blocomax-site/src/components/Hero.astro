@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import casa1 from '../assets/fotos/casa1.webp';
 import BotaoWhatsapp from './BotaoWhatsapp.astro';
 import SeloIcone from './SeloIcone.astro';
 import { empresa, mensagens, whatsappLink } from '../data/site';
@@ -23,13 +25,14 @@ const caminhos: { href: string; icone: NomeIcone; titulo: string; texto: string 
         <a class="link-seta" href="#como-funciona">Entender como funciona</a>
       </div>
     </div>
-    <img
+    <Image
       class="foto revelar revelar--direita"
       style="--ordem: 1"
-      src="/fotos/casa1.webp"
+      src={casa1}
       alt="Casa concluída pela Blocomax, com varanda de madeira e telhado de cerâmica"
-      width="1080"
-      height="810"
+      widths={[480, 720, 1080]}
+      sizes="(min-width: 60rem) 36rem, 100vw"
+      loading="eager"
       fetchpriority="high"
     />
   </div>

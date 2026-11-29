@@ -1,4 +1,8 @@
+import type { ImageMetadata } from 'astro';
 import type { NomeIcone } from './icones';
+import casa2 from '../assets/fotos/casa2.webp';
+import casa3 from '../assets/fotos/casa3.webp';
+import casa4 from '../assets/fotos/casa4.webp';
 
 /**
  * Dados da empresa e conteúdo do site. Tudo o que muda com frequência fica aqui.
@@ -83,10 +87,18 @@ export const passos: { titulo: string; texto: string; icone: NomeIcone }[] = [
 ];
 
 export interface Foto {
-  /** Caminho da imagem real. Enquanto vazio, a galeria mostra um espaço reservado. A primeira foto é a capa. */
-  src?: string;
+  /** Imagem real, em src/assets/fotos. Enquanto vazia, a galeria mostra um espaço reservado. A primeira foto é a capa. */
+  imagem?: ImageMetadata;
   legenda: string;
   /** Descrição da imagem para leitores de tela. Sem ela, usa a legenda. */
+  alt?: string;
+}
+
+/** Foto já otimizada pelo Astro, no formato que a galeria (Vue) recebe. Ver prepararFotos em fotos.ts. */
+export interface FotoGaleria {
+  src?: string;
+  srcset?: string;
+  legenda: string;
   alt?: string;
 }
 
@@ -113,7 +125,7 @@ export const projetos: Projeto[] = [
     resumo: 'Telhado de cerâmica com beiral e vigas de madeira aparentes, portas e janelas venezianas de madeira e varanda coberta na lateral.',
     fotos: [
       {
-        src: '/fotos/casa4.webp',
+        imagem: casa4,
         legenda: 'Fachada concluída',
         alt: 'Casa térrea cinza com janelas e porta venezianas de madeira, telhado de cerâmica e varanda coberta na lateral',
       },
@@ -132,7 +144,7 @@ export const projetos: Projeto[] = [
     resumo: 'Fachada de linhas retas, com platibanda escura, coluna central revestida em pedra e porta de entrada em madeira.',
     fotos: [
       {
-        src: '/fotos/casa2.webp',
+        imagem: casa2,
         legenda: 'Fachada concluída',
         alt: 'Casa térrea moderna cinza com platibanda escura e coluna revestida em pedra',
       },
@@ -151,7 +163,7 @@ export const projetos: Projeto[] = [
     resumo: 'Dois pavimentos para aproveitar um terreno estreito, com volumes escuros na fachada e uma janela alta de vidro.',
     fotos: [
       {
-        src: '/fotos/casa3.webp',
+        imagem: casa3,
         legenda: 'Fachada concluída',
         alt: 'Sobrado moderno bege com volumes cinza-escuros, janela alta de vidro e muro de tijolos à frente',
       },

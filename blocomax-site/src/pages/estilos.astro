@@ -27,6 +27,8 @@ import Obras from '../components/Obras.astro';
 import SeloIcone from '../components/SeloIcone.astro';
 import Servicos from '../components/Servicos.astro';
 import Sobre from '../components/Sobre.astro';
+import casa2 from '../assets/fotos/casa2.webp';
+import { prepararFotos } from '../data/fotos';
 import { nomesDeIcones } from '../data/icones';
 import { mensagens, whatsappLink } from '../data/site';
 
@@ -107,10 +109,10 @@ const indice = [
 
 const link = whatsappLink(mensagens.geral);
 const fotosReservadas = [{ legenda: 'Foto ainda não enviada' }, { legenda: 'Planta do projeto' }];
-const fotosComImagem = [
-  { src: '/fotos/casa2.webp', legenda: 'Fachada concluída' },
+const fotosComImagem = await prepararFotos([
+  { imagem: casa2, legenda: 'Fachada concluída' },
   { legenda: 'Foto ainda não enviada' },
-];
+]);
 ---
 <Base
   titulo="Referência de estilos | Blocomax"

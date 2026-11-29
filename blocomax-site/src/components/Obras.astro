@@ -1,7 +1,10 @@
 ---
 import GaleriaObra from './GaleriaObra.vue';
 import Icone from './Icone.astro';
+import { prepararFotos } from '../data/fotos';
 import { mensagens, projetos, whatsappLink } from '../data/site';
+
+const fotosPorProjeto = await Promise.all(projetos.map((projeto) => prepararFotos(projeto.fotos)));
 ---
 <section id="obras" class="secao secao--clara obras" aria-labelledby="titulo-obras">
   <div class="container">
@@ -14,7 +17,7 @@ import { mensagens, projetos, whatsappLink } from '../data/site';
       {
         projetos.map((projeto, indice) => (
           <li class="projeto card-elevavel revelar" style={`--ordem: ${indice}`}>
-            <GaleriaObra nome={projeto.nome} fotos={projeto.fotos} client:visible />
+            <GaleriaObra nome={projeto.nome} fotos={fotosPorProjeto[indice]} client:visible />
             <div class="corpo">
               <p class="etiqueta">Finalizada em {projeto.finalizada}</p>
               <h3>{projeto.nome}</h3>

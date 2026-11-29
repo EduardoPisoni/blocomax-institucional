@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import type { Foto } from '../data/site';
+import type { FotoGaleria } from '../data/site';
 
-const props = defineProps<{ nome: string; fotos: Foto[] }>();
+const props = defineProps<{ nome: string; fotos: FotoGaleria[] }>();
 
 const dialogo = ref<HTMLDialogElement | null>(null);
 const indice = ref(0);
@@ -34,7 +34,15 @@ function aoClicar(evento: MouseEvent) {
 
 <template>
   <button type="button" class="capa" @click="abrir">
-    <img v-if="capa.src" :src="capa.src" :alt="capa.alt ?? capa.legenda" loading="lazy" />
+    <img
+      v-if="capa.src"
+      :src="capa.src"
+      :srcset="capa.srcset"
+      sizes="(min-width: 60rem) 24rem, 100vw"
+      :alt="capa.alt ?? capa.legenda"
+      loading="lazy"
+      decoding="async"
+    />
     <span v-else class="espaco-foto"><span>{{ capa.legenda }}</span></span>
     <span class="contagem">Ver {{ fotos.length }} fotos<span class="so-leitor"> de {{ nome }}</span></span>
   </button>
@@ -53,7 +61,7 @@ function aoClicar(evento: MouseEvent) {
       </div>
 
       <div class="imagem">
-        <img v-if="atual.src" :src="atual.src" :alt="atual.alt ?? atual.legenda" />
+        <img v-if="atual.src" :src="atual.src" :srcset="atual.srcset" sizes="100vw" :alt="atual.alt ?? atual.legenda" />
         <div v-else class="espaco-foto"><span>{{ atual.legenda }}</span></div>
       </div>
 

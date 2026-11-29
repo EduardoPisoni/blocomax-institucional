@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import socios from '../assets/fotos/socios.webp';
 import { empresa } from '../data/site';
 ---
 <section id="sobre" class="secao" aria-labelledby="titulo-sobre">
@@ -20,13 +22,12 @@ import { empresa } from '../data/site';
       </p>
       <p><a class="link-seta" href="/contato">Fale com a nossa equipe</a></p>
     </div>
-    <img
+    <Image
       class="foto revelar revelar--direita"
-      src="/fotos/socios.webp"
+      src={socios}
       alt="Os sócios André e Nedir, com a camisa polo da Blocomax, segurando o certificado Melhores do Ano 2024"
-      width="1440"
-      height="1440"
-      loading="lazy"
+      widths={[480, 800, 1200]}
+      sizes="(min-width: 60rem) 34rem, 100vw"
     />
   </div>
 </section>
